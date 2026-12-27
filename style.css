@@ -1,23 +1,24 @@
-body {
+/* LIGHT MODE */
+
+body.light-mode {
+    background-color: white;
+    color: #222222;
+}
+
+/* DARK MODE */
+
+body.dark-mode {
     background-color: #101827;
     color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    padding: 30px;
 }
 
-h1 {
-    color: cyan;
-}
+/* THEME BUTTON */
 
-#clock {
-    font-size: 50px;
-    margin: 30px;
-}
-
-button {
+#themeToggle {
     padding: 10px 20px;
-    margin: 10px;
-    cursor: pointer;
     border-radius: 8px;
+    cursor: pointer;
+    background-color: cyan;
+    color: black;
+    border: none;
 }
