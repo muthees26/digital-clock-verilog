@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>Digital Clock & Alarm</title>
     <link rel="stylesheet" href="style.css">
@@ -21,36 +22,42 @@
 
     <button id="toggleAlarm">Alarm ON</button>
 
-    <button id="themeToggle">Dark / Light Mode</button>
+    <h2>Choose Alarm Sound</h2>
+
+    <select id="alarmSound">
+        <option value="classic">Classic Beep</option>
+        <option value="chime">Gentle Chime</option>
+        <option value="digital">Digital Alert</option>
+        <option value="soft">Soft Melody</option>
+        <option value="repeat">Repeating Beep</option>
+    </select>
+
+    <button id="previewSound">Preview Sound</button>
+
+    <button id="stopSound">Stop Sound</button>
 
     <h2>About This Project</h2>
 
     <p>
         This project is a Digital Clock with an
-        Adjustable Alarm using Verilog HDL.
+        Adjustable Alarm.
     </p>
 
     <h2>Verilog Project</h2>
 
     <p>
         This project demonstrates digital clock
-        and alarm functionality.
+        and alarm functionality using Verilog HDL.
+    </p>
+
+    <h2>GitHub Project</h2>
+
+    <p>
+        Source code and testbench are available
+        in the GitHub repository.
     </p>
 
     <script src="script.js"></script>
 
 </body>
 </html>
-<h2>Choose Alarm Sound</h2>
-
-<select id="alarmSound">
-    <option value="classic">Classic Beep</option>
-    <option value="chime">Gentle Chime</option>
-    <option value="digital">Digital Alert</option>
-    <option value="soft">Soft Melody</option>
-    <option value="repeat">Repeating Beep</option>
-</select>
-
-<button id="previewSound">Preview Sound</button>
-
-<button id="stopSound">Stop Sound</button>
