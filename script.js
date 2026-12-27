@@ -1,3 +1,4 @@
+
 // DIGITAL CLOCK
 
 function updateClock() {
@@ -46,6 +47,7 @@ document.getElementById("toggleAlarm").onclick = function() {
 
 let audioContext;
 let soundTimer;
+let isPlaying = false;
 
 function playTone(frequency, duration) {
     if (!audioContext) {
@@ -63,14 +65,13 @@ function playTone(frequency, duration) {
     oscillator.connect(gain);
     gain.connect(audioContext.destination);
 
-    oscillator.start();
-
     gain.gain.setValueAtTime(0.2, audioContext.currentTime);
     gain.gain.exponentialRampToValueAtTime(
         0.001,
         audioContext.currentTime + duration
     );
 
+    oscillator.start();
     oscillator.stop(audioContext.currentTime + duration);
 }
 
@@ -90,18 +91,22 @@ function playSelectedSound() {
     let selectedTones = tones[sound];
     let index = 0;
 
+    isPlaying = true;
+
     function nextTone() {
-        if (!soundTimer) return;
+        if (!isPlaying) return;
 
         playTone(selectedTones[index], 0.25);
         index = (index + 1) % selectedTones.length;
+
         soundTimer = setTimeout(nextTone, 400);
     }
 
-    soundTimer = setTimeout(nextTone, 0);
+    nextTone();
 }
 
 function stopSound() {
+    isPlaying = false;
     clearTimeout(soundTimer);
     soundTimer = null;
 }
@@ -131,7 +136,23 @@ setInterval(function() {
         document.getElementById("toggleAlarm").textContent = "Alarm OFF";
 
         playSelectedSound();
-        alert("Alarm ringing! Press OK to stop.");
-        stopSound();
     }
 }, 1000);
+
+
+// DARK AND LIGHT MODE
+
+const themeToggle = document.getElementById("themeToggle");
+
+document.body.classList.add("dark-mode");
+themeToggle.textContent = "Switch to Light Mode";
+
+themeToggle.onclick = function() {
+    document.body.classList.toggle("light-mode");
+    document.body.classList.toggle("dark-mode");
+
+    themeToggle.textContent =
+        document.body.classList.contains("light-mode")
+        ? "Switch to Dark Mode"
+        : "Switch to Light Mode";
+};
