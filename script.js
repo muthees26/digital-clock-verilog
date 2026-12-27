@@ -28,9 +28,13 @@ document.getElementById("setAlarm").onclick = function() {
     if (alarmTime === "") {
         alert("Please select alarm time!");
     } else {
+        stopSound();
+
         alarmEnabled = true;
         alarmPlayed = false;
+
         document.getElementById("toggleAlarm").textContent = "Alarm ON";
+
         alert("Alarm set successfully!");
     }
 };
@@ -40,6 +44,10 @@ document.getElementById("toggleAlarm").onclick = function() {
 
     document.getElementById("toggleAlarm").textContent =
         alarmEnabled ? "Alarm ON" : "Alarm OFF";
+
+    if (!alarmEnabled) {
+        stopSound();
+    }
 };
 
 
@@ -66,6 +74,7 @@ function playTone(frequency, duration) {
     gain.connect(audioContext.destination);
 
     gain.gain.setValueAtTime(0.2, audioContext.currentTime);
+
     gain.gain.exponentialRampToValueAtTime(
         0.001,
         audioContext.currentTime + duration
@@ -97,6 +106,7 @@ function playSelectedSound() {
         if (!isPlaying) return;
 
         playTone(selectedTones[index], 0.25);
+
         index = (index + 1) % selectedTones.length;
 
         soundTimer = setTimeout(nextTone, 400);
@@ -130,6 +140,7 @@ setInterval(function() {
         String(now.getMinutes()).padStart(2, "0");
 
     if (alarmEnabled && !alarmPlayed && currentTime === alarmTime) {
+
         alarmPlayed = true;
         alarmEnabled = false;
 
@@ -148,6 +159,7 @@ document.body.classList.add("dark-mode");
 themeToggle.textContent = "Switch to Light Mode";
 
 themeToggle.onclick = function() {
+
     document.body.classList.toggle("light-mode");
     document.body.classList.toggle("dark-mode");
 
