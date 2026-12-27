@@ -1,5 +1,5 @@
 
-/* EXISTING DESIGN */
+/* GENERAL DESIGN */
 
 body {
     background-color: #101827;
@@ -7,31 +7,88 @@ body {
     font-family: Arial, sans-serif;
     text-align: center;
     padding: 30px;
+    margin: 0;
+    transition: background-color 0.3s, color 0.3s;
 }
+
+
+/* HEADINGS */
 
 h1 {
     color: cyan;
+    margin-top: 25px;
 }
+
+h2 {
+    margin-top: 30px;
+}
+
+
+/* DIGITAL CLOCK */
 
 #clock {
     font-size: 50px;
+    font-weight: bold;
     margin: 30px;
 }
+
+
+/* BUTTONS */
 
 button {
     padding: 10px 20px;
     margin: 10px;
     cursor: pointer;
     border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    transition: opacity 0.3s;
+}
+
+button:hover {
+    opacity: 0.8;
 }
 
 
-/* LIGHT MODE */
+/* ALARM TIME INPUT */
 
-body.light-mode {
-    background-color: white;
-    color: #222222;
+input[type="time"] {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 8px;
+    border: 1px solid gray;
 }
+
+
+/* ALARM SOUND SELECT */
+
+#alarmSound {
+    padding: 12px;
+    margin: 10px;
+    min-width: 180px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+/* SOUND BUTTONS */
+
+#previewSound,
+#stopSound {
+    padding: 12px 20px;
+    margin: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+
+/* THEME BUTTON */
+
+#themeToggle {
+    background-color: cyan;
+    color: black;
+}
+
 
 /* DARK MODE */
 
@@ -40,13 +97,54 @@ body.dark-mode {
     color: white;
 }
 
-/* THEME BUTTON */
+body.dark-mode h1 {
+    color: cyan;
+}
 
-#themeToggle {
-    padding: 10px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    background-color: cyan;
-    color: black;
-    border: none;
+
+/* LIGHT MODE */
+
+body.light-mode {
+    background-color: #ffffff;
+    color: #222222;
+}
+
+body.light-mode h1 {
+    color: #0077aa;
+}
+
+body.light-mode button {
+    background-color: #e0f2fe;
+    color: #222222;
+}
+
+body.light-mode #themeToggle {
+    background-color: #222222;
+    color: white;
+}
+
+
+/* PROJECT DESCRIPTION */
+
+p {
+    line-height: 1.6;
+    margin: 15px auto;
+    max-width: 600px;
+}
+
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    #clock {
+        font-size: 38px;
+    }
+
+    button {
+        padding: 10px 15px;
+    }
 }
